@@ -196,6 +196,10 @@ if d_require rbenv; then
 fi
 
 export PATH="$HOME/.tfenv/bin:$PATH"
+export TF_PLUGIN_CACHE_DIR="${TF_PLUGIN_CACHE_DIR:-$HOME/.terraform.d/plugin-cache}"
+if [ ! -d "$TF_PLUGIN_CACHE_DIR" ]; then
+  mkdir -p "$TF_PLUGIN_CACHE_DIR"
+fi
 
 if d_require kubectl; then
   if d_skip_ci; then
